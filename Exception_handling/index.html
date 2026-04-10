@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Exception Handler — Guided Resolution Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ==================== Top Bar ==================== -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <div class="topbar-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+          <line x1="12" y1="9" x2="12" y2="13"/>
+          <line x1="12" y1="17" x2="12.01" y2="17"/>
+        </svg>
+      </div>
+      <h1>Exception Handler — AI-Guided Resolution</h1>
+    </div>
+    <div class="topbar-right">
+      <button class="comparison-toggle" id="comparisonToggle">
+        Compare: Before vs After AI
+      </button>
+      <div class="topbar-user">
+        <div class="user-avatar">TW</div>
+        <span>Thomas Weber</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== Main Layout ==================== -->
+  <div class="app-layout">
+
+    <!-- ---------- Left: Exception List ---------- -->
+    <aside class="exception-panel">
+      <div class="panel-header">
+        <h2>My Exceptions</h2>
+        <div class="stats-strip">
+          <span class="stat-chip critical">
+            <span class="stat-dot"></span>
+            <span id="statCritical">0</span> Critical
+          </span>
+          <span class="stat-chip high">
+            <span class="stat-dot"></span>
+            <span id="statHigh">0</span> High
+          </span>
+          <span class="stat-chip medium">
+            <span class="stat-dot"></span>
+            <span id="statMedium">0</span> Medium
+          </span>
+        </div>
+      </div>
+
+      <div class="filter-tabs">
+        <button class="filter-tab active" data-filter="all">All</button>
+        <button class="filter-tab" data-filter="missing_grn">Missing GRN</button>
+        <button class="filter-tab" data-filter="price_variance">Price Variance</button>
+        <button class="filter-tab" data-filter="quantity_mismatch">Qty Mismatch</button>
+        <button class="filter-tab" data-filter="quality_issue">Quality Hold</button>
+      </div>
+
+      <div class="exception-list" id="exceptionList">
+        <!-- Populated by JS -->
+      </div>
+    </aside>
+
+    <!-- ---------- Right: AI Conversation ---------- -->
+    <div class="conversation-panel" id="conversationPanel">
+      <div class="empty-state">
+        <div class="empty-state-content">
+          <div class="empty-state-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 2a4 4 0 014 4v1a1 1 0 01-1 1H9a1 1 0 01-1-1V6a4 4 0 014-4z"/>
+              <path d="M5 12h14M8 16l-3 4M16 16l3 4M12 12v4"/>
+            </svg>
+          </div>
+          <h2>AI Exception Handler</h2>
+          <p>Select an exception from the list to start a guided resolution. The AI will walk you through the right questions and propose actions — no more getting lost in complex screens.</p>
+          <div class="how-it-works">
+            <h3>How it works</h3>
+            <div class="step-list">
+              <div class="step-item">
+                <span class="step-number">1</span>
+                <span class="step-text"><strong>Select an exception</strong> from the list — prioritized by severity and age</span>
+              </div>
+              <div class="step-item">
+                <span class="step-number">2</span>
+                <span class="step-text"><strong>Answer guided questions</strong> — the AI asks only what's relevant to your exception type</span>
+              </div>
+              <div class="step-item">
+                <span class="step-number">3</span>
+                <span class="step-text"><strong>Review the proposed action</strong> — create GRN, raise dispute, approve variance, etc.</span>
+              </div>
+              <div class="step-item">
+                <span class="step-number">4</span>
+                <span class="step-text"><strong>Confirm with one click</strong> — the AI executes and updates all systems</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==================== Comparison Panel (slide-out) ==================== -->
+  <div class="comparison-panel" id="comparisonPanel">
+    <h3>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+        <path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/>
+      </svg>
+      Before vs After AI
+    </h3>
+
+    <div class="comparison-section">
+      <h4>Without AI (Basware today)</h4>
+      <div class="basware-steps">
+        <div class="basware-step">
+          <span class="step-num">1</span>
+          <span>Receive email notification about exception</span>
+        </div>
+        <div class="basware-step">
+          <span class="step-num">2</span>
+          <span>Log into Basware, navigate to correct module</span>
+        </div>
+        <div class="basware-step">
+          <span class="step-num">3</span>
+          <span>Find the invoice among many — decipher status codes</span>
+        </div>
+        <div class="basware-step">
+          <span class="step-num">4</span>
+          <span>Figure out what action to take (which button? which screen?)</span>
+        </div>
+        <div class="basware-step">
+          <span class="step-num">5</span>
+          <span>Switch to another module to check PO/GRN details</span>
+        </div>
+        <div class="basware-step">
+          <span class="step-num">6</span>
+          <span>Navigate back, try to execute the action</span>
+        </div>
+        <div class="basware-step">
+          <span class="step-num">7</span>
+          <span>Get an error — call AP helpdesk for guidance</span>
+        </div>
+        <div class="basware-step">
+          <span class="step-num">8</span>
+          <span>Wait for AP to respond, then retry</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="comparison-section">
+      <h4>With AI Assistant</h4>
+      <div class="ai-steps">
+        <div class="ai-step">
+          <span class="step-num">1</span>
+          <span>See prioritized exception list with clear descriptions</span>
+        </div>
+        <div class="ai-step">
+          <span class="step-num">2</span>
+          <span>Click exception — AI explains the issue and asks targeted questions</span>
+        </div>
+        <div class="ai-step">
+          <span class="step-num">3</span>
+          <span>Answer simple questions (yes/no choices)</span>
+        </div>
+        <div class="ai-step">
+          <span class="step-num">4</span>
+          <span>Review and confirm AI's proposed action — done!</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="comparison-section">
+      <h4>Impact Metrics</h4>
+      <div class="comparison-metric">
+        <span class="metric-label">Avg. resolution time</span>
+        <span>
+          <span class="metric-value bad">45 min</span>
+          →
+          <span class="metric-value good">5 min</span>
+        </span>
+      </div>
+      <div class="comparison-metric">
+        <span class="metric-label">Steps to resolve</span>
+        <span>
+          <span class="metric-value bad">8 steps</span>
+          →
+          <span class="metric-value good">3-4 clicks</span>
+        </span>
+      </div>
+      <div class="comparison-metric">
+        <span class="metric-label">Helpdesk calls</span>
+        <span>
+          <span class="metric-value bad">~60%</span>
+          →
+          <span class="metric-value good">~10%</span>
+        </span>
+      </div>
+      <div class="comparison-metric">
+        <span class="metric-label">Training needed</span>
+        <span>
+          <span class="metric-value bad">2-day course</span>
+          →
+          <span class="metric-value good">None</span>
+        </span>
+      </div>
+      <div class="comparison-metric">
+        <span class="metric-label">Error rate</span>
+        <span>
+          <span class="metric-value bad">~25%</span>
+          →
+          <span class="metric-value good">~3%</span>
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+
+</body>
+</html>
